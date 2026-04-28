@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeForge - Debug Like a Real Developer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+  <body>
+    <!-- App Shell: Root container that wraps the entire platform UI and manages layout consistency-->
+    <div class="app-shell">
+      <!-- Topbar: Displays branding, real-time progress, skill score, and efficiency metrics -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">CF</div>
+        <div>
+          <h1>CodeForge</h1>
+          <p>Debug like a real developer</p>
+        </div>
+      </div>
+<!-- Progress Tracking: Visual representation of completed tasks to encourage continuous learning -->
+      <div class="progress-panel" aria-label="Course progress">
+        <div class="progress-meta">
+          <span id="completed-count">0/4 completed</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+<!-- Skill Score Indicator: Measures actual debugging ability instead of academic marks -->
+      <div class="skill-score" aria-label="Skill Score tracker">
+        <span>Skill Score</span>
+        <strong id="skill-score">0</strong>
+      </div>
+<!-- Efficiency Score: Combines speed and accuracy to simulate real-world developer performance -->
+      <div class="efficiency-score" aria-label="Debugging Efficiency Score">
+        <span>Debugging Efficiency Score</span>
+        <strong id="efficiency-score">0%</strong>
+      </div>
+    </header>
+<!-- View Navigation: Allows switching between Workspace, Skill Dashboard, and Recruiter Dashboard -->
+    <nav class="view-tabs" aria-label="CodeForge views">
+      <button class="view-tab active" id="workspace-tab">Workspace</button>
+      <button class="view-tab" id="dashboard-tab">Skill Dashboard</button>
+      <button class="view-tab" id="recruiter-tab">Hiring Dashboard</button>
+    </nav>
+<!-- Workspace View: Core environment where users debug code, run it, and receive feedback -->
+    <main class="workspace" id="workspace-view">
+      <!-- Task Panel: Displays real-world debugging tasks designed to simulate industry scenarios -->
+      <section class="task-panel" aria-labelledby="task-heading">
+        <div class="panel-heading">
+          <span class="eyebrow">Assigned Task</span>
+          <h2 id="task-heading">Your Next Task</h2>
+        </div>
+<!-- Onboarding Tip: Guides users toward hands-on debugging mindset instead of passive learning -->
+        <div class="onboarding-tip" id="onboarding-tip" role="note" aria-live="polite">
+          Fix real-world bugs to improve your developer skills
+        </div>
+<!-- Learning Flow Visualization: Shows step-by-step process (Task → Debug → Run → Feedback → Skill Score) -->
+        <div class="flow-strip" aria-label="Guided workflow">
+          <span class="flow-step">Task</span>
+          <span class="flow-arrow" aria-hidden="true">-&gt;</span>
+          <span class="flow-step">Debug</span>
+          <span class="flow-arrow" aria-hidden="true">-&gt;</span>
+          <span class="flow-step">Run</span>
+          <span class="flow-arrow" aria-hidden="true">-&gt;</span>
+          <span class="flow-step">Feedback</span>
+          <span class="flow-arrow" aria-hidden="true">-&gt;</span>
+          <span class="flow-step">Skill Score</span>
+        </div>
+<!-- Difficulty Filter: Enables structured progression from beginner to advanced debugging tasks -->
+        <div class="filter-panel">
+          <label for="difficulty-filter">Difficulty</label>
+          <div class="filter-controls">
+            <select id="difficulty-filter">
+              <option value="all">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+            <span id="filtered-count">4 tasks</span>
+          </div>
+        </div>
+<!-- Task Card: Represents a real-world bug ticket with status, difficulty, timer, and expected output -->
+        <div class="task-card">
+          <div class="task-status-row">
+            <span class="ticket-label">Assigned Task</span>
+            <span class="task-status pending" id="task-status">Pending</span>
+          </div>
+
+          <span class="difficulty-tag beginner" id="difficulty-tag">Beginner</span>
+ <!-- Task Metrics: Tracks time and performance to simulate real developer efficiency requirements -->         
+          <div class="ticket-metrics">
+            <div>
+              <span>Timer</span>
+              <strong id="task-timer">00:00</strong>
+            </div>
+            <div>
+              <span>Time Taken</span>
+              <strong id="time-taken">Not completed</strong>
+            </div>
+          </div>
+          <h3 id="title">Debugging Task 1</h3>
+          <p id="description">
+            Fix the loop so it prints numbers from 1 to 5.
+          </p>
+<!-- Expected Output: Defines correct behavior to guide debugging and validation -->
+          <div class="expected-output">
+            <span>Expected Output</span>
+            <pre id="expected-output">1
+2
+3
+4
+5</pre>
+          </div>
+        </div>
+<!-- Task Actions: Controls workflow (start task and move to next task) -->
+        <div class="action-row">
+          <button class="start-btn" id="start-task-btn">Start Task</button>
+          <button class="next-btn" id="next-task-btn">Next Task</button>
+        </div>
+<!-- AI Mentor Section: Provides intelligent debugging assistance, hints, and guided learning -->
+        <div class="mentor-section">
+          <div class="mentor-header">
+            <span class="eyebrow">AI Mentor</span>
+            <div class="mentor-avatar-mini">AI</div>
+          </div>
+ <!-- Mentor Controls: Allows users to request explanation, hints, or step-by-step guidance --> vb          
+          <div class="mentor-controls">
+            <button class="mentor-btn" id="explain-mistake-btn" disabled title="Run code first to see mistakes">Explain Mistake</button>
+            <button class="mentor-btn" id="give-hint-btn">Get Guidance</button>
+            <button class="mentor-btn" id="guide-step-btn">Guide Me</button>
+          </div>
+          <div id="mentor-response" class="mentor-response hidden">
+            <div class="mentor-typing hidden"><span></span><span></span><span></span></div>
+            <div id="mentor-text" class="mentor-text"></div>
+          </div>
+        </div>
+      </section>
+<!-- Code Editor Panel: Central workspace for writing and fixing code in real-time -->
+      <section class="editor-panel" aria-labelledby="editor-heading">
+        <div class="editor-header">
+          <div>
+            <span class="eyebrow">Code Editor</span>
+            <h2 id="editor-heading">main.js</h2>
+          </div>
+          <div class="editor-actions">
+            <button class="submit-btn" id="submit-fix-btn">Fix the issue</button>
+          </div>
+        </div>
+<!-- Code Input Area: Users edit and debug code here -->
+        <textarea id="editor" class="editor-container" spellcheck="false" aria-label="Code editor"></textarea>
+ <!-- Git Simulation: Mimics version control actions like commit, diff, and revert -->       
+        <div class="git-simulation-bar">
+          <div class="git-status">
+            <span class="git-icon">Git</span>
+            <span id="git-branch">main</span>*
+          </div>
+          <div class="git-actions">
+            <button class="git-btn" id="git-commit-btn" title="Save current progress as a local commit">Commit Fix</button>
+            <button class="git-btn" id="git-diff-btn" title="Compare current code with last commit" disabled>View Changes</button>
+            <button class="git-btn" id="git-revert-btn" title="Discard changes and go back to last commit" disabled>Revert Code</button>
+          </div>
+        </div>
+      </section>
+<!-- Feedback Panel: Displays output, errors, and debugging feedback after code execution -->
+      <section class="feedback-panel" aria-labelledby="feedback-heading">
+        <div class="feedback-header">
+          <div>
+            <span class="eyebrow">Output + Feedback</span>
+            <h2 id="feedback-heading">Console</h2>
+          </div>
+          <span class="status-pill" id="run-status">Ready</span>
+        </div>
+        <div class="output" id="output" aria-live="polite"></div>
+ <!-- Git Diff View: Shows changes between current code and last saved version -->       
+        <div id="git-diff-view" class="git-diff-panel hidden"></div>
+ <!-- Code Review Panel: Provides suggestions for improving code quality -->       
+        <div id="code-review-container" class="code-review-panel hidden"></div>
+      </section>
+    </main>
+<!-- Skill Dashboard: Displays detailed performance analytics and developer readiness report -->
+    <section class="dashboard-view hidden" id="dashboard-view" aria-labelledby="dashboard-heading">
+      <div class="dashboard-header">
+        <div>
+          <span class="eyebrow">Skill Dashboard</span>
+          <h2 id="dashboard-heading">Developer Readiness Report</h2>
+        </div>
+        <button class="next-btn" id="dashboard-back-btn">Back to Workspace</button>
+      </div>
+<!-- Performance Metrics Grid: Shows key indicators like skill score, accuracy, and efficiency -->
+      <div class="report-grid">
+        
+        <article class="report-card metric-card">
+          <div class="metric-header">
+            <span class="eyebrow">Intelligence</span>
+            <h3>Skill Score</h3>
+          </div>
+          <strong id="report-skill-score">0</strong>
+          <p class="metric-desc">Overall debugging proficiency (0-100)</p>
+        </article>
+        <article class="report-card metric-card">
+          <div class="metric-header">
+            <span class="eyebrow">Precision</span>
+            <h3>Debugging Accuracy</h3>
+          </div>
+          <strong id="report-accuracy">0%</strong>
+          <p class="metric-desc">Correct fixes vs total attempts</p>
+        </article>
+        <article class="report-card metric-card">
+          <div class="metric-header">
+            <span class="eyebrow">Velocity</span>
+            <h3>Average Time</h3>
+          </div>
+          <strong id="report-average-time">00:00</strong>
+          <p class="metric-desc">Average time to fix assigned tasks</p>
+        </article>
+        <article class="report-card metric-card">
+          <div class="metric-header">
+            <span class="eyebrow">Attempts</span>
+            <h3>Total Attempts</h3>
+          </div>
+          <strong id="report-attempts">0</strong>
+          <p class="metric-desc">Total fix submissions across all tasks</p>
+        </article>
+        <article class="report-card metric-card">
+          <div class="metric-header">
+            <span class="eyebrow">Productivity</span>
+            <h3>Efficiency Score</h3>
+          </div>
+          <strong id="report-efficiency">0%</strong>
+          <p class="metric-desc">Combined speed and accuracy rating</p>
+        </article>
+      </div>
+<!-- Feedback Summary: Provides overall insight into user's strengths and weaknesses -->
+      <article class="report-card summary-card">
+        <div class="card-heading">
+          <span class="eyebrow">Feedback Summary</span>
+          <h3>Current Skill Intelligence Readout</h3>
+        </div>
+        <p id="report-summary" class="summary-copy">Complete a few tasks to generate a stronger developer readiness summary.</p>
+      </article>
+<!-- Advanced Analytics Section: Visual charts and categorized performance insights -->
+      <div class="dashboard-grid">
+        <article class="report-card chart-card">
+          <div class="card-heading">
+            <span class="eyebrow">Completion</span>
+            <h3>Task Completion</h3>
+          </div>
+          <canvas id="completion-chart" width="320" height="220" aria-label="Task completion chart"></canvas>
+        </article>
+
+        <article class="report-card chart-card">
+          <div class="card-heading">
+            <span class="eyebrow">Skill Areas</span>
+            <h3>Category Performance</h3>
+          </div>
+          <canvas id="category-chart" width="520" height="260" aria-label="Category performance chart"></canvas>
+        </article>
+
+        <article class="report-card area-card">
+          <div class="card-heading">
+            <span class="eyebrow">Strength Areas</span>
+            <h3>Where You Are Performing Well</h3>
+          </div>
+          <div class="area-list" id="strength-list"></div>
+        </article>
+
+        <article class="report-card area-card">
+          <div class="card-heading">
+            <span class="eyebrow">Weak Areas</span>
+            <h3>Where To Focus Next</h3>
+          </div>
+          <div class="area-list" id="weakness-list"></div>
+        </article>
+      </div>
+    </section>
+<!-- Recruiter Dashboard: Allows companies to evaluate candidates based on real skill metrics -->
+    <section class="dashboard-view hidden" id="recruiter-view" aria-labelledby="recruiter-heading">
+      <div class="dashboard-header">
+        <div>
+          <span class="eyebrow">Hiring Dashboard</span>
+          <h2 id="recruiter-heading">Candidate Evaluation</h2>
+        </div>
+        <button class="next-btn" id="recruiter-back-btn">Back to Workspace</button>
+      </div>
+
+      <div class="recruiter-content">
+        <div class="recruiter-filters">
+          <h3>Top Candidates</h3>
+          <p class="muted-text">Overview of student performance and hiring readiness.</p>
+        </div>
+ <!-- Candidate Grid: Displays candidate performance cards for hiring decisions -->       
+        <div class="recruiter-grid" id="candidate-grid">
+          <!-- Candidate cards will be injected here -->
+        </div>
+      </div>
+    </section>
+  </div>
+<!-- Main Script: Handles application logic, state management, execution engine, and UI interactions -->
+  <script src="script.js" defer></script>
+</body>
+</html>

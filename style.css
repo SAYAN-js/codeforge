@@ -1,0 +1,1703 @@
+/* Global Reset: Ensures consistent spacing and box model across all browsers */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Design System Variables: Centralized theme (colors, fonts, spacing) inspired by GitHub/VS Code */
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-raised: #21262d;
+  --surface-overlay: #30363d;
+  --border: #30363d;
+  --border-muted: #21262d;
+  --text: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-bright: #f0f6fc;
+  --accent: #58a6ff;
+  --accent-muted: rgba(88, 166, 255, 0.1);
+  --success: #3fb950;
+  --warning: #d29922;
+  --danger: #f85149;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+}
+
+/* Base Layout Styling: Applies global typography, background, and readability settings */
+body {
+  min-height: 100vh;
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+/* Cursor spotlight glow */
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(88,166,255,0.15), transparent 60%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out;
+  z-index: 0;
+}
+/* App Layout Grid: Defines overall structure (Topbar + Navigation + Main Workspace) */
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 64px auto 1fr;
+}
+/* Topbar Layout: Aligns branding, progress tracking, and skill metrics in a responsive row */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-muted);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.brand p {
+  margin-top: 1px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+/* Progress Visualization: Displays learning progress to motivate continuous task completion */
+.progress-panel {
+  flex: 1;
+  max-width: 440px;
+  min-width: 220px;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #070a0f;
+}
+/* Animated Progress Bar: Smoothly updates based on completed tasks */
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  transition: width 180ms ease;
+}
+/* Skill Score UI: Highlights real performance metrics over traditional grading systems */
+.skill-score {
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 12px;
+  border: 1px solid rgba(123, 216, 143, 0.34);
+  border-radius: 8px;
+  background: rgba(123, 216, 143, 0.08);
+}
+/* Efficiency Indicator: Represents debugging speed + accuracy (industry-level metric) */
+.efficiency-score {
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 12px;
+  border: 1px solid rgba(76, 201, 240, 0.34);
+  border-radius: 8px;
+  background: rgba(76, 201, 240, 0.08);
+}
+
+.efficiency-score span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.efficiency-score strong {
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.skill-score span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.skill-score strong {
+  color: var(--success);
+  font-size: 22px;
+  line-height: 1;
+}
+/* View Navigation Styling: Enables switching between Workspace, Dashboard, and Recruiter views */
+.view-tabs {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+
+.view-tab {
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 0;
+  min-height: 0;
+}
+
+.view-tab:hover {
+  color: var(--text-bright);
+  background: transparent;
+  transform: none;
+}
+
+.view-tab.active {
+  color: var(--text-bright);
+  border-bottom-color: var(--accent);
+}
+
+.hidden {
+  display: none !important;
+}
+/* Workspace Grid: Splits UI into Task Panel, Editor Panel, and Feedback Panel */
+.workspace {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 190px;
+  background: var(--bg);
+}
+/* Core Panels: Define main functional sections of the debugging environment */
+.task-panel,
+.editor-panel,
+.feedback-panel {
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+}
+/* Task Panel Styling: Displays real-world debugging tasks and related controls */
+.task-panel {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 22px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.panel-heading,
+.editor-header,
+.feedback-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.panel-heading {
+  display: block;
+  margin-bottom: 20px;
+}
+/* Onboarding Tip Styling: Guides users toward hands-on debugging approach */
+.onboarding-tip {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(88, 166, 255, 0.08);
+  color: var(--text-bright);
+  font-size: 13px;
+  line-height: 1.5;
+}
+/* Workflow Visualization: Shows structured learning pipeline (Task → Debug → Run → Feedback → Score) */
+.flow-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0d1117;
+}
+
+.flow-step {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flow-arrow {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+/* Difficulty Filter UI: Allows users to select task complexity levels */
+.filter-panel {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0d1117;
+}
+
+.filter-panel label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-controls select {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 700;
+  outline: none;
+}
+
+.filter-controls select:focus {
+  border-color: rgba(76, 201, 240, 0.62);
+}
+
+#filtered-count {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+/* Task Card Design: Represents a debugging ticket with status, metrics, and description */
+.task-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  transition: border-color 0.2s, background 0.2s;
+}
+.task-card {
+  position: relative;
+  overflow: hidden;
+}
+.task-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+.task-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(88,166,255,0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.task-card:hover::before {
+  opacity: 1;
+}
+.task-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ticket-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+/* Task Status Indicator: Visual states (pending, in-progress, completed) */
+.task-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.task-status.pending {
+  background: var(--surface-overlay);
+  color: var(--text-muted);
+}
+
+.task-status.in-progress {
+  background: rgba(210, 153, 34, 0.15);
+  color: var(--warning);
+}
+
+.task-status.completed {
+  background: rgba(63, 185, 80, 0.15);
+  color: var(--success);
+}
+
+.task-card h3 {
+  margin-top: 10px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+/* Performance Metrics Display: Shows timer and time taken for each task */
+.ticket-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ticket-metrics div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0d1117;
+}
+
+.ticket-metrics span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ticket-metrics strong {
+  display: block;
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+/* Difficulty Tag Styling: Visual categorization of task complexity */
+.difficulty-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.difficulty-tag.beginner {
+  border-color: rgba(123, 216, 143, 0.45);
+  color: var(--success);
+  background: rgba(123, 216, 143, 0.08);
+}
+
+.difficulty-tag.intermediate {
+  border-color: rgba(244, 201, 93, 0.45);
+  color: var(--warning);
+  background: rgba(244, 201, 93, 0.08);
+}
+
+.difficulty-tag.advanced {
+  border-color: rgba(255, 107, 107, 0.45);
+  color: var(--danger);
+  background: rgba(255, 107, 107, 0.08);
+}
+
+.task-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+/* Expected Output Section: Displays correct output for validation reference */
+.expected-output {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.expected-output span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.expected-output pre {
+  min-height: 42px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0d1117;
+  color: var(--success);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.hint {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--warning);
+  background: rgba(244, 201, 93, 0.08);
+  color: #f7d77a;
+  line-height: 1.5;
+}
+/* Button Base Styles: Defines consistent interaction styling across all actions */
+button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface-raised);
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  button {
+  position: relative;
+  overflow: hidden;
+}
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface-overlay);
+  border-color: var(--text-muted);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Skill Dashboard Metrics Grid: Displays key performance indicators */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+/* Dashboard Card UI: Reusable component for displaying analytics and metrics */
+.report-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.report-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-header h3 {
+  font-size: 14px;
+  color: var(--text-bright);
+  margin-bottom: 2px;
+}
+
+.metric-card strong {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.metric-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.summary-card {
+  margin-bottom: 24px;
+}
+
+.summary-copy {
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 90ch;
+}
+/* Advanced Analytics Layout: Organizes charts and skill insights */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  gap: 24px;
+}
+
+.chart-card {
+  grid-column: span 1;
+}
+
+.area-card {
+  grid-column: span 1;
+}
+
+.area-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.area-item {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.area-item.strength {
+  border-left: 4px solid var(--success);
+}
+
+.area-item.weak {
+  border-left: 4px solid var(--danger);
+}
+
+.area-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.area-score {
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.area-item-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.area-progress-track {
+  height: 6px;
+  background: var(--surface-overlay);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.area-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+}
+
+.strength .area-progress-fill {
+  background: var(--success);
+}
+
+.weak .area-progress-fill {
+  background: var(--danger);
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .chart-card, .area-card {
+    grid-column: span 1;
+  }
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #46df5b;
+}
+
+.hint-btn {
+  background: var(--surface-raised);
+  color: var(--warning);
+  border-color: var(--border);
+}
+
+.start-btn {
+  background: var(--accent-muted);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.next-btn {
+  background: var(--surface-3);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+/* Code Editor Panel: Primary coding environment for debugging tasks */
+.editor-panel {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.editor-header {
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.submit-btn {
+  background: var(--success);
+  color: #07120a;
+  border: 1px solid rgba(123, 216, 143, 0.55);
+}
+/* Code Editor Styling: Provides developer-friendly coding experience (monospace, dark theme) */
+.editor-container {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+textarea.editor-container {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 16px 18px;
+  resize: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  line-height: 1.6;
+  white-space: pre;
+  overflow: auto;
+}
+
+.cm-editor {
+  height: 100%;
+}
+
+.cm-scroller {
+  font-family: var(--font-mono) !important;
+}
+
+/* Hide the old textarea styles if they still exist */
+textarea {
+  display: none;
+}
+/* Feedback Panel: Displays output, errors, and debugging insights */
+.feedback-panel {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.feedback-header {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--surface-raised);
+}
+
+.output {
+  flex: 1;
+  padding: 16px 20px;
+  overflow-y: auto;
+  color: #ccd6e0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.console-output {
+  margin-bottom: 14px;
+}
+
+.comparison-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.feedback-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.match-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.match-pill.correct {
+  border-color: rgba(123, 216, 143, 0.45);
+  color: var(--success);
+}
+
+.match-pill.partial {
+  border-color: rgba(244, 201, 93, 0.45);
+  color: var(--warning);
+}
+
+.match-pill.incorrect {
+  border-color: rgba(255, 107, 107, 0.45);
+  color: var(--danger);
+}
+/* Output Comparison View: Shows expected vs actual output side-by-side */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.comparison-card {
+  min-width: 0;
+}
+
+.comparison-card strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.comparison-card pre {
+  margin: 0;
+  padding: 12px;
+  background: #0d1117;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  color: #d7dde5;
+}
+
+.diff-line-match {
+  opacity: 0.8;
+}
+
+.diff-line-mismatch {
+  background: rgba(248, 81, 73, 0.15);
+  color: #ff6b6b;
+  display: block;
+  width: 100%;
+}
+
+.diff-line-missing {
+  background: rgba(248, 81, 73, 0.1) ;
+  color: #8996a6;
+  text-decoration: line-through;
+  display: block;
+  width: 100%;
+}
+
+.comparison-card.expected pre {
+  border-color: rgba(123, 216, 143, 0.28);
+}
+
+.comparison-card.actual pre {
+  border-color: rgba(76, 201, 240, 0.24);
+}
+
+.feedback-stack {
+  display: grid;
+  gap: 10px;
+}
+/* Feedback Blocks: Structured feedback including errors, hints, and smart insights */
+.feedback-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border-left: 4px solid transparent;
+  background: var(--surface-raised);
+}
+
+.feedback-item.smart {
+  border-left-color: var(--accent);
+  background: rgba(88, 166, 255, 0.05);
+  border: 1px solid rgba(88, 166, 255, 0.1);
+}
+
+.smart-insight-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.insight-icon {
+  font-size: 16px;
+}
+
+.smart-insight-body p {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.insight-why {
+  color: var(--text);
+}
+
+.insight-hint {
+  color: var(--success);
+  font-style: italic;
+}
+
+.feedback-item.error {
+  border-left-color: var(--danger);
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.feedback-item.warning {
+  border-left-color: var(--warning);
+  background: rgba(244, 201, 93, 0.05);
+}
+
+.feedback-item.hint {
+  border-left-color: var(--success);
+  background: rgba(123, 216, 143, 0.05);
+}
+
+.feedback-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.feedback-item p {
+  color: var(--text-muted);
+}
+
+.feedback-item.success {
+  border-left-color: var(--success);
+}
+
+.success {
+  color: var(--success);
+}
+
+.error {
+  color: var(--danger);
+}
+/* Dashboard View Styling: Layout for performance analytics and reports */
+.dashboard-view {
+  min-height: 0;
+  padding: 22px;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dashboard-header h2 {
+  font-size: 22px;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(360px, 1.2fr);
+  gap: 12px;
+}
+
+.report-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.metric-card span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric-card strong {
+  display: block;
+  color: var(--text);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.card-heading {
+  margin-bottom: 12px;
+}
+
+.card-heading h3 {
+  font-size: 16px;
+}
+
+.chart-card canvas {
+  width: 100%;
+  max-width: 100%;
+  height: 240px;
+}
+
+.area-card {
+  min-height: 220px;
+}
+
+.area-list {
+  display: grid;
+  gap: 10px;
+}
+
+.area-item {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.area-item.strength {
+  border-left-color: var(--success);
+}
+
+.area-item.weak {
+  border-left-color: var(--danger);
+}
+
+.area-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.area-item p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Recruiter Dashboard Layout: Displays candidate performance for hiring decisions */
+.recruiter-content {
+  margin-top: 20px;
+}
+
+.recruiter-filters {
+  margin-bottom: 24px;
+}
+
+.recruiter-filters h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.muted-text {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.recruiter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+/* Candidate Card UI: Represents individual developer profiles with performance metrics */
+.candidate-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.candidate-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.candidate-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.candidate-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--accent);
+  border: 2px solid var(--border);
+}
+
+.candidate-info h4 {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.candidate-info p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.candidate-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.candidate-metric {
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.candidate-metric span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.candidate-metric strong {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.hire-recommendation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.hire-recommendation span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.recommendation-tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.recommendation-tag.beginner {
+  background: rgba(137, 150, 166, 0.1);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.recommendation-tag.ready {
+  background: rgba(244, 201, 93, 0.1);
+  color: var(--warning);
+  border: 1px solid rgba(244, 201, 93, 0.3);
+}
+
+.recommendation-tag.strong {
+  background: rgba(123, 216, 143, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(123, 216, 143, 0.3);
+}
+
+/* Code Review Panel: Displays suggestions for improving code quality */
+.code-review-panel {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.code-review-content {
+  display: grid;
+  gap: 16px;
+}
+
+.review-header h3 {
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.review-code-display {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.review-code-display pre {
+  margin: 0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a6e3ff;
+  white-space: pre-wrap;
+}
+
+/* AI Mentor Section: Provides guided debugging assistance and explanations */
+.mentor-section {
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(76, 201, 240, 0.04);
+  border: 1px solid rgba(76, 201, 240, 0.15);
+  border-radius: 12px;
+}
+
+.mentor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mentor-avatar-mini {
+  font-size: 18px;
+}
+
+.mentor-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mentor-btn {
+  background: var(--surface-3);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  padding: 8px 4px;
+  white-space: nowrap;
+}
+
+.mentor-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--accent);
+}
+
+.mentor-response {
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 60px;
+}
+
+.mentor-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #ccd6e0;
+}
+
+.mentor-text p {
+  margin-bottom: 8px;
+}
+
+.mentor-text ul {
+  padding-left: 18px;
+  margin-bottom: 8px;
+}
+/* Typing Animation: Simulates AI response generation for better UX */
+.mentor-typing {
+  display: flex;
+  gap: 4px;
+  padding: 10px;
+}
+
+.mentor-typing span {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: typing 1s infinite;
+}
+
+.mentor-typing span:nth-child(2) { animation-delay: 0.2s; }
+.mentor-typing span:nth-child(3) { animation-delay: 0.4s; }
+/* Typing Animation Keyframes: Creates animated dots for AI thinking effect */
+@keyframes typing {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Git Simulation UI: Mimics version control actions (commit, diff, revert) */
+.git-simulation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  font-family: Segoe UI, sans-serif;
+  transition: opacity 0.3s ease;
+}
+
+/* UX Improvements */
+.loading-dots::after {
+  content: '...';
+  display: inline-block;
+  width: 1.5em;
+  text-align: left;
+  animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60% { content: '...'; }
+  80%, 100% { content: ''; }
+}
+
+/* Error Feedback Animation: Visual shake effect for incorrect actions */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+/* Success Feedback Animation: Highlights correct actions with glow effect */
+@keyframes success-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(63, 185, 80, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+}
+
+.shake {
+  animation: shake 0.2s ease-in-out 0s 2;
+}
+
+.success-glow {
+  animation: success-pulse 1s ease-out;
+  border-color: var(--success) !important;
+}
+
+.error-highlight {
+  border-color: var(--danger) !important;
+  background: rgba(248, 81, 73, 0.05) !important;
+}
+
+/* Button & Transition Refinements */
+button {
+  /* ... existing styles ... */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.task-card {
+  /* ... existing styles ... */
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.task-card:active {
+  transform: scale(0.99);
+}
+
+#workspace-view {
+  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.run-loading-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.git-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+}
+
+.git-icon {
+  font-size: 14px;
+}
+
+.git-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.git-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.git-btn:hover:not(:disabled) {
+  background: var(--border);
+  border-color: var(--accent);
+}
+
+.git-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#git-commit-btn {
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--accent);
+  border-color: rgba(76, 201, 240, 0.3);
+}
+
+#git-commit-btn:hover:not(:disabled) {
+  background: rgba(76, 201, 240, 0.2);
+}
+
+/* Git Diff View: Displays code changes between versions */
+.git-diff-panel {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background: #0d1117;
+}
+
+.diff-container {
+  display: grid;
+  gap: 16px;
+}
+
+.diff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.diff-side {
+  background: #0d1117;
+  padding: 12px;
+  min-height: 100px;
+}
+
+.diff-side h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.diff-side pre {
+  margin: 0;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.diff-added {
+  background: rgba(46, 160, 67, 0.15) !important;
+  color: #7bd88f;
+}
+
+.diff-removed {
+  background: rgba(248, 81, 73, 0.15) !important;
+  color: #ff6b6b;
+}
+
+.diff-line {
+  display: block;
+  padding: 0 4px;
+}
+/* Responsive Design: Adapts layout for tablets and mobile devices */
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+
+  .skill-score {
+    width: 100%;
+  }
+
+  .efficiency-score {
+    width: 100%;
+  }
+
+  .progress-panel {
+    width: 100%;
+    max-width: none;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(420px, 1fr) 190px;
+  }
+
+  .task-panel,
+  .editor-panel,
+  .feedback-panel {
+    grid-column: 1;
+  }
+
+  .task-panel {
+    grid-row: 1;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .editor-panel {
+    grid-row: 2;
+  }
+
+  .feedback-panel {
+    grid-row: 3;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .view-tabs {
+    padding: 10px 16px;
+  }
+
+  .dashboard-view {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .report-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
